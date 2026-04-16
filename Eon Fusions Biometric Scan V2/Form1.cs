@@ -2,6 +2,7 @@
 using System.Net.Http;
 using System.Windows.Forms;
 using Newtonsoft.Json.Linq;
+using System.IO; 
 
 namespace Eon_Fusions_Biometric_Scan_V2
 {
@@ -41,8 +42,12 @@ namespace Eon_Fusions_Biometric_Scan_V2
 
                 using (HttpClient client = new HttpClient())
                 {
-                    // 🔴 REPLACE THIS WITH YOUR REAL API URL
-                    string url = $"https://b4htpscgag.execute-api.us-east-1.amazonaws.com/user/{userId}";
+                    // ✅ LOAD URL FROM config.json
+                    string configText = File.ReadAllText("config.json");
+                    JObject config = JObject.Parse(configText);
+                    string baseUrl = config["apiUrl"].ToString();
+
+                    string url = $"{baseUrl}{userId}";
 
                     var response = await client.GetAsync(url);
 
